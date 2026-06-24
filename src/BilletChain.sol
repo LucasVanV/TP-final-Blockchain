@@ -89,7 +89,7 @@ contract BilletChain is ERC721, ReentrancyGuard {
 
         pendingWithdrawals[msg.sender] = 0;
 
-        (bool success, ) = payable(msg.sender).call{value: amount}("");
+        (bool success,) = payable(msg.sender).call{value: amount}("");
         require(success, "Withdraw failed");
 
         emit Withdrawal(msg.sender, amount);
@@ -107,10 +107,7 @@ contract BilletChain is ERC721, ReentrancyGuard {
             "Contract not approved"
         );
 
-        listings[tokenId] = Listing({
-            seller: msg.sender,
-            price: price
-        });
+        listings[tokenId] = Listing({seller: msg.sender, price: price});
 
         emit TicketListed(msg.sender, tokenId, price);
     }
@@ -140,7 +137,7 @@ contract BilletChain is ERC721, ReentrancyGuard {
     function countTicketsOnSale(uint256[] calldata tokenIds) external view returns (uint256 count) {
         uint256 length = tokenIds.length;
 
-        for (uint256 i = 0; i < length; ) {
+        for (uint256 i = 0; i < length;) {
             uint256 tokenId = tokenIds[i];
 
             if (tokenId > 0 && tokenId < nextTicketId) {
